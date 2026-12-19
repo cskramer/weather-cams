@@ -1,0 +1,148 @@
+{
+ "kiruna": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 43539,
+  "last_ok": 1797700362
+ },
+ "greeley": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 333988,
+  "last_ok": 1797700362
+ },
+ "pikes-peak": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 305669,
+  "last_ok": 1797700362
+ },
+ "colorado-springs": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 163689,
+  "last_ok": 1797700362
+ },
+ "crested-butte-town": {
+  "ok": true,
+  "source": 0,
+  "type": "hls",
+  "bytes": 158335,
+  "last_ok": 1797700362
+ },
+ "telluride-town": {
+  "ok": true,
+  "source": 2,
+  "type": "page",
+  "bytes": 107160,
+  "last_ok": 1797700362
+ },
+ "bar-harbor": {
+  "ok": true,
+  "source": 0,
+  "type": "hls",
+  "bytes": 68280,
+  "last_ok": 1797700362
+ },
+ "cloudcroft": {
+  "ok": false,
+  "last_ok": 1795726673,
+  "errors": [
+   "source 0 (hls): CalledProcessError: [in#0 @ 0x55c0024becc0] Error opening input: Server returned 404 Not Found\nError opening input file https://s94.ipcamlive.com/streams/5eeqclvbxvr4y8odo/stream.m"
+  ],
+  "removed_stale": true
+ },
+ "santa-fe": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 139389,
+  "last_ok": 1797700362
+ },
+ "point-reyes": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 32481,
+  "last_ok": 1797700362
+ },
+ "portland-me": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 274693,
+  "last_ok": 1797700362
+ },
+ "vancouver": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 175531,
+  "last_ok": 1797700362
+ },
+ "mount-washington": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 130552,
+  "last_ok": 1797700362
+ },
+ "austin": {
+  "ok": true,
+  "source": 0,
+  "type": "hls",
+  "bytes": 195808,
+  "last_ok": 1797700362
+ },
+ "berkeley": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 160181,
+  "last_ok": 1797700362
+ },
+ "monarch": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 211273,
+  "last_ok": 1797700362
+ },
+ "breckenridge": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 263256,
+  "last_ok": 1797700362
+ },
+ "keystone": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 103166,
+  "last_ok": 1797700362
+ },
+ "crested-butte": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 71353,
+  "last_ok": 1797700362
+ },
+ "telluride": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 239522,
+  "last_ok": 1797700362
+ },
+ "_run": {
+  "time": 1797700362,
+  "ok": 19,
+  "total": 20
+ }
+}
