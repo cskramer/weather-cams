@@ -20,6 +20,31 @@ MIN_W, MIN_H = 320, 180
 UA = "Mozilla/5.0 (X11; Linux x86_64) weather-cam-mirror"
 HTTP_TIMEOUT = 20
 VIDEO_TIMEOUT = 45
+FLAT_SHARE = 0.93        # a frame with this share of one color is blank; the darkest real night view so far had 0.88
+
+
+def flat_share(im) -> float:
+    """Share of the picture (0..1) that is one and the same color, ignoring the top and
+    bottom strips where cameras print their name and time. About 1.0 for a blue, gray or
+    black "no signal" screen, with or without a line of text on it."""
+    small = im.convert("RGB").resize((160, 96), Image.BOX).crop((0, 12, 160, 84))
+    raw = small.tobytes()
+    px = list(zip(raw[0::3], raw[1::3], raw[2::3]))
+    buckets = {}
+    for p in px:
+        buckets.setdefault((p[0] >> 3, p[1] >> 3, p[2] >> 3), []).append(p)
+    top = max(buckets.values(), key=len)
+    mid = [sum(c) / len(top) for c in zip(*top)]
+    return sum(all(abs(a - b) <= 5 for a, b in zip(p, mid)) for p in px) / len(px)
+
+
+def blank_file(path) -> bool:
+    """True for a blank picture that was published before blank ones were rejected."""
+    try:
+        with Image.open(path) as im:
+            return flat_share(im) >= FLAT_SHARE
+    except Exception:
+        return False
 
 
 def to_jpeg(raw: bytes) -> bytes:
@@ -34,6 +59,9 @@ def to_jpeg(raw: bytes) -> bytes:
         im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
     if max(ImageStat.Stat(im.convert("L")).extrema[0][1], 0) < 4:
         raise ValueError("picture is completely black")
+    share = flat_share(im)
+    if share >= FLAT_SHARE:
+        raise ValueError(f"picture is blank ({share:.0%} one color)")
     for q in (88, 80, 70, 60):
         buf = io.BytesIO()
         im.save(buf, "JPEG", quality=q, progressive=False, optimize=False)
@@ -155,10 +183,10 @@ def main(cfg_path, out_dir):
                 prev = old.get(pid, {})
                 last_ok = prev.get("last_ok", 0)
                 stale = (now - last_ok) > MAX_AGE_H * 3600
-                if stale and os.path.exists(jpg_path):
+                if os.path.exists(jpg_path) and (stale or blank_file(jpg_path)):
                     os.remove(jpg_path)
                 status[pid] = {"ok": False, "last_ok": last_ok, "errors": errors,
-                               "removed_stale": bool(stale)}
+                               "removed_stale": not os.path.exists(jpg_path)}   # true: no picture to show
                 print(f"FAIL {pid}: " + " | ".join(errors))
             else:
                 ok_n += 1
