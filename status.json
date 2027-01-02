@@ -1,0 +1,149 @@
+{
+ "kiruna": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 43486,
+  "last_ok": 1798917278
+ },
+ "greeley": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 328446,
+  "last_ok": 1798917278
+ },
+ "pikes-peak": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 292159,
+  "last_ok": 1798917278
+ },
+ "colorado-springs": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 109137,
+  "last_ok": 1798917278
+ },
+ "crested-butte-town": {
+  "ok": true,
+  "source": 0,
+  "type": "hls",
+  "bytes": 124526,
+  "last_ok": 1798917278
+ },
+ "telluride-town": {
+  "ok": true,
+  "source": 2,
+  "type": "page",
+  "bytes": 93620,
+  "last_ok": 1798917278
+ },
+ "bar-harbor": {
+  "ok": true,
+  "source": 1,
+  "type": "page",
+  "bytes": 40103,
+  "last_ok": 1798917278
+ },
+ "cloudcroft": {
+  "ok": false,
+  "last_ok": 1795726673,
+  "errors": [
+   "source 0 (hls): CalledProcessError: [in#0 @ 0x563e6162dcc0] Error opening input: Server returned 404 Not Found\nError opening input file https://s94.ipcamlive.com/streams/5eeqclvbxvr4y8odo/stream.m"
+  ],
+  "removed_stale": true
+ },
+ "santa-fe": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 89318,
+  "last_ok": 1798917278
+ },
+ "point-reyes": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 43417,
+  "last_ok": 1798917278
+ },
+ "portland-me": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 218286,
+  "last_ok": 1798917278
+ },
+ "vancouver": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 144467,
+  "last_ok": 1798917278
+ },
+ "mount-washington": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 130552,
+  "last_ok": 1798917278
+ },
+ "austin": {
+  "ok": true,
+  "source": 0,
+  "type": "hls",
+  "bytes": 106194,
+  "last_ok": 1798917278
+ },
+ "berkeley": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 186061,
+  "last_ok": 1798917278
+ },
+ "monarch": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 166685,
+  "last_ok": 1798917278
+ },
+ "breckenridge": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 338602,
+  "last_ok": 1798917278
+ },
+ "keystone": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 72305,
+  "last_ok": 1798917278
+ },
+ "crested-butte": {
+  "ok": false,
+  "last_ok": 1798916948,
+  "errors": [
+   "source 0 (still): UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x7fb134d93830>"
+  ],
+  "removed_stale": false
+ },
+ "telluride": {
+  "ok": true,
+  "source": 0,
+  "type": "still",
+  "bytes": 59391,
+  "last_ok": 1798917278
+ },
+ "_run": {
+  "time": 1798917278,
+  "ok": 18,
+  "total": 20
+ }
+}
